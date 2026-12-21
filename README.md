@@ -18,7 +18,7 @@ Images are AI-generated in Canva. The data deck behind "The gap, in numbers" is 
 
 1. **Repo settings → Pages → Source: GitHub Actions.**
 2. Go to **Actions → "Publish to GitHub Pages" → Run workflow** (or push any change to `docs/`).
-3. The site is then live at `https://<owner>.github.io/foresight-2027/`.
+3. The site is then live at https://sangriaadv.github.io/foresight-2027/
 
 ## Wix: the /2027 page
 

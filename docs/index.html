@@ -667,14 +667,26 @@ const QNEXT = {
 };
 const NEXT_ORDER = [5, 7, 1, 8, 0, 6, 9, 2, 3, 4];
 const QTEXT = QS.flatMap(([, list]) => list);
+// pick for the reader: lead with the weaker side (audience or brand), then follow the question they just ticked to its partner
+const PAIR = {0: 7, 7: 0, 1: 5, 5: 1, 2: 6, 6: 2, 3: 9, 9: 3, 4: 8, 8: 4};
+let lastTick = -1;
 function drawNext(){
-  const open = NEXT_ORDER.filter(i => !ticked.has(i)).slice(0, 2), n = ticked.size;
-  $('nextH').textContent = !open.length ? 'You\'re ready. Now make it unmistakable.' : n === 0 ? 'Start with these two.' : open.length === 1 ? 'One question left. It matters.' : 'Your next two questions.';
-  $('nextList').innerHTML = open.length ? open.map(i => `<div class="nitem"><q>${esc(QTEXT[i])}</q><p><b>Why it matters.</b> ${esc(QNEXT[i][0])}</p><p><b>First move.</b> ${esc(QNEXT[i][1])}</p></div>`).join('')
+  const n = ticked.size, isOpen = i => !ticked.has(i);
+  const aud = [0, 1, 2, 3, 4].filter(i => ticked.has(i)).length, brand = n - aud;
+  const weak = aud < brand ? 'aud' : 'brand', inG = (i, g) => (g === 'aud') === (i < 5);
+  const ranked = NEXT_ORDER.filter(isOpen);
+  const pick = [];
+  const p1 = ranked.find(i => inG(i, weak)) ?? ranked[0]; if (p1 !== undefined) pick.push(p1);
+  const partner = lastTick >= 0 ? PAIR[lastTick] : undefined;
+  const p2 = (partner !== undefined && isOpen(partner) && partner !== p1) ? partner : ranked.find(i => i !== p1 && !inG(i, weak)) ?? ranked.find(i => i !== p1);
+  if (p2 !== undefined) pick.push(p2);
+  $('nextH').textContent = !pick.length ? 'You\'re ready. Now make it unmistakable.' : n === 0 ? 'Start with these two.' : pick.length === 1 ? 'One question left. It matters.' : aud === brand ? 'You\'re balanced. Go deeper here.' : weak === 'brand' ? 'You know your audience. Now your brand.' : 'You know your brand. Now your audience.';
+  $('nextList').innerHTML = pick.length ? pick.map(i => `<div class="nitem"><q>${esc(QTEXT[i])}</q><p><b>Why it matters.</b> ${esc(QNEXT[i][0])}</p><p><b>First move.</b> ${esc(QNEXT[i][1])}</p></div>`).join('')
     : `<div class="nitem"><q>You can answer all ten.</q><p>That puts you ahead of most brands going into 2027. The next step is turning those answers into a plan the algorithm can't average.</p></div>`;
 }
-$('qs').addEventListener('click', e => { const b = e.target.closest('.q'); if (!b) return; const i = +b.dataset.i; ticked.has(i) ? ticked.delete(i) : ticked.add(i); drawQ(); });
-$('resetQ').addEventListener('click', () => { ticked.clear(); drawQ(); });
+
+$('qs').addEventListener('click', e => { const b = e.target.closest('.q'); if (!b) return; const i = +b.dataset.i; ticked.has(i) ? ticked.delete(i) : (ticked.add(i), lastTick = i); drawQ(); });
+$('resetQ').addEventListener('click', () => { ticked.clear(); lastTick = -1; drawQ(); });
 const boot = d => { ticked = new Set((d && d.ticked) || []); drawQ(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 { const o = $('outro'), st = o.querySelector('.ostage'), v = o.querySelector('video');

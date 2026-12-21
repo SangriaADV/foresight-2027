@@ -306,8 +306,8 @@ body>section.band:not(.night){background:var(--paper)}
 .chip i::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#d6005c,#ff6eb4,#f04646,#ffd0dd,#d6005c);animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .chip.on{transform:none}
-html.tall .chip,html.tall .totop{bottom:auto;top:calc(var(--vh)*100 - 64px)}
-html.tall .chip:not(.on){opacity:0;pointer-events:none}
+/* inside a frame taller than the phone, the page itself scrolls inside the host page, so "fixed" buttons drift mid-screen: hide them there */
+html.tall .chip,html.tall .totop{display:none}
 @media(max-width:760px){.chip{gap:8px;padding:8px 14px 8px 8px;font-size:13px}.chip i{width:20px;height:20px}}
 .coming.pin>.band{position:sticky;top:0;min-height:calc(var(--vh,1svh)*100);display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:40px}
 .coming.pin>.band>.wrap{width:100%}

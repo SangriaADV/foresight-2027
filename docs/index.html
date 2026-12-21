@@ -1017,7 +1017,10 @@ document.querySelectorAll('#grid6 .ico svg>*').forEach((el, i, all) => { el.setA
     $('totop').classList.toggle('on', y > I + vh);
     chip.classList.toggle('on', y > vh * .8 && $('questions').getBoundingClientRect().top > vh * .5);
     // word scrub
+    const tallFrame = document.documentElement.classList.contains('tall');
     scrub.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      // in a frame taller than the phone the host page does part of the scrolling, so a scrub can stall: fill the words in once the line is in view
+      if (tallFrame) { if (!el._done && r.top < vh * .9) { el._done = 1; el._w.forEach((w, i) => { w.style.transition = 'opacity .45s'; w.style.transitionDelay = i * 70 + 'ms'; w.style.opacity = 1; }); } return; }
       const t = RM ? 1 : Math.min(1, Math.max(0, (vh * .92 - r.top) / (vh * .55)));
       const n = el._w.length; el._w.forEach((w, i) => { w.style.opacity = Math.max(.16, Math.min(1, t * n * 1.15 - i)); }); });
     // pinned rail follows vertical scroll

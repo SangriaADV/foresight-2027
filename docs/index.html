@@ -257,6 +257,7 @@ details.src summary{cursor:pointer;font-weight:600;font-size:18px;min-height:44p
 details.src summary{list-style:none;gap:10px}details.src summary::-webkit-details-marker{display:none}
 details.src summary svg{width:20px;height:20px;flex:none;stroke:var(--mag);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
 details.src[open] summary svg{transform:rotate(180deg)}
+.copy{margin:56px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);letter-spacing:.01em}
 .srcl{columns:2 320px;column-gap:40px;margin-top:20px;font-size:15px;line-height:1.5}
 .srcl div{break-inside:avoid;padding:6px 0;border-top:1px solid var(--line)}
 .srcl b{font-weight:600}
@@ -318,6 +319,7 @@ html.tall .chip:not(.on){opacity:0;pointer-events:none}
 /* sameness terrain */
 .terrain{position:relative;margin:6px 0 0}
 .tcard{background:#1f1616;border-radius:28px;padding:clamp(20px,3vw,36px);position:sticky;top:90px;overflow:hidden}
+@media(max-width:900px){.tcard{position:relative;top:0}}
 .tq{margin:0 0 18px}
 .tq .bubble{display:inline-block}
 .tcard .tsw{margin-top:4px}
@@ -510,6 +512,7 @@ window.VH = () => { const sh = screen.height || innerHeight; return innerHeight 
       <div class="srcl" id="srcl"></div>
       <p class="note">The photography on this page, including the masthead portrait, are AI-generated in Canva and shown under the aura treatment. Newsletters and posts without a public page are listed without links. Also informed by Sangría's internal Industry Outlook 2026–27; figures in “The gap, in numbers” are credited to their original publishers.</p>
     </details>
+    <p class="copy">© 2026 Sangría. All rights reserved.</p>
   </div>
 </section>
 

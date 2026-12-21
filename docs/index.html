@@ -250,6 +250,7 @@ nav:not(.dk)>.links a:hover{background:rgba(255,255,255,.14)}
 .nin{padding:clamp(24px,4vw,48px)}
 .nk{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .next h3{font-size:clamp(28px,3.4vw,44px);line-height:1.02;letter-spacing:-.03em;font-weight:600;margin-top:10px;max-width:22ch}
+.nsub{margin-top:12px;max-width:60ch;font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.85)}.nsub:empty{display:none}
 .nlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
 .nitem{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px 22px;animation:nIn .5s cubic-bezier(.2,.7,.2,1) both}
 .nitem:nth-child(2){animation-delay:.08s}
@@ -523,6 +524,7 @@ window.VH = () => { const sh = screen.height || innerHeight; return innerHeight 
       <div class="nin">
         <p class="nk">Your next step</p>
         <h3 id="nextH">Start with these two.</h3>
+        <p class="nsub" id="nextP"></p>
         <div class="nlist" id="nextList"></div>
         <a class="ncta" href="https://www.sangria.agency/" target="_blank" rel="noopener noreferrer">Talk it through with Sangría <span aria-hidden="true">→</span></a>
       </div>
@@ -681,6 +683,11 @@ function drawNext(){
   const p2 = (partner !== undefined && isOpen(partner) && partner !== p1) ? partner : ranked.find(i => i !== p1 && !inG(i, weak)) ?? ranked.find(i => i !== p1);
   if (p2 !== undefined) pick.push(p2);
   $('nextH').textContent = !pick.length ? 'You\'re ready. Now make it unmistakable.' : n === 0 ? 'Start with these two.' : pick.length === 1 ? 'One question left. It matters.' : aud === brand ? 'You\'re balanced. Go deeper here.' : weak === 'brand' ? 'You know your audience. Now your brand.' : 'You know your brand. Now your audience.';
+  $('nextP').textContent = n === 0 ? 'Tick what you can already answer and this will point you to the gaps that matter most for you.'
+    : !pick.length ? 'Every answer here is a reason someone would miss you. Build the plan around them.'
+    : n <= 3 ? `${n} of 10 is an honest start. Most brands know their audience better on paper than in practice. Close these two first; they move everything else.`
+    : n <= 6 ? (weak === 'brand' ? 'You understand the people. The risk is that machines and agents describe you as everyone else. Make your brand legible and different.' : aud === brand ? 'Even footing on both sides. Now go from knowing to proving: these two are where plans usually stay vague.' : 'Your brand is clear, but who it is for is fuzzier. In 2027 the household and the moment decide, so start there.')
+    : (weak === 'brand' ? 'Nearly there. What\'s left is the part the algorithm can\'t average: your own judgment and story.' : 'Nearly there. What\'s left is the human side: the moments and rituals no algorithm planned.');
   $('nextList').innerHTML = pick.length ? pick.map(i => `<div class="nitem"><q>${esc(QTEXT[i])}</q><p><b>Why it matters.</b> ${esc(QNEXT[i][0])}</p><p><b>First move.</b> ${esc(QNEXT[i][1])}</p></div>`).join('')
     : `<div class="nitem"><q>You can answer all ten.</q><p>That puts you ahead of most brands going into 2027. The next step is turning those answers into a plan the algorithm can't average.</p></div>`;
 }

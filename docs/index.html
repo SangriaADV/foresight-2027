@@ -56,9 +56,17 @@ nav.menu>.links{opacity:1;transform:none;pointer-events:auto}
 nav:not(.dk)>.links{background:rgba(20,12,12,.86);color:#fff}
 nav:not(.dk)>.links a:hover{background:rgba(255,255,255,.14)}
 @media(max-width:760px){.links{display:none}}
+@media(max-width:760px){
+  nav{top:0;left:0;right:0;padding:12px 14px;transition:background-color .35s}
+  nav::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s,background-color .35s;background:rgba(244,242,239,.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(20,12,12,.06)}
+  nav.dk::before{background:rgba(20,12,12,.72);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  nav.stuck::before{opacity:1}
+  .logo .mark{height:26px}
+
+}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff;background:#140c0c}
+.hero{position:relative;min-height:calc(var(--vh,1svh)*100);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff;background:#140c0c}
 .hero h1,.hero .sub{text-shadow:0 2px 40px rgba(40,6,14,.45)}
 .hero::after{content:'';position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(60,10,20,.55));pointer-events:none}
 .hero .in{z-index:1}
@@ -215,7 +223,7 @@ nav:not(.dk)>.links a:hover{background:rgba(255,255,255,.14)}
 @media(max-width:560px){.nums2{grid-template-columns:minmax(0,1fr)}.nb.wide{grid-column:auto}.gap div{grid-template-columns:96px minmax(0,1fr) 44px}}
 
 /* manifesto */
-.mani{position:relative;min-height:92svh;display:grid;place-items:center;overflow:hidden;text-align:center;background:#140c0c;color:var(--snow)}
+.mani{position:relative;min-height:calc(var(--vh,1svh)*92);display:grid;place-items:center;overflow:hidden;text-align:center;background:#140c0c;color:var(--snow)}
 .mani .in{position:relative;isolation:isolate;padding:80px max(5vw,16px)}
 #algo .in::before{content:"";position:absolute;inset:-10% -15%;z-index:-1;pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgba(20,12,12,.55),rgba(20,12,12,.25) 55%,transparent 80%)}
 #algo p.qq{text-shadow:0 2px 30px rgba(20,12,12,.35)}
@@ -238,7 +246,7 @@ nav:not(.dk)>.links a:hover{background:rgba(255,255,255,.14)}
 @media(max-width:820px){.qs{grid-template-columns:minmax(0,1fr)}}
 
 /* close */
-.close{position:relative;overflow:hidden;min-height:90svh;display:flex;flex-direction:column;justify-content:flex-end;background:#1a1819;color:#fff}
+.close{position:relative;overflow:hidden;min-height:calc(var(--vh,1svh)*90);display:flex;flex-direction:column;justify-content:flex-end;background:#1a1819;color:#fff}
 .close a{color:#fff}
 .close .in{position:relative;padding:0 max(5vw,16px) clamp(40px,6vw,72px);max-width:1340px}
 .close p.qq{font-size:clamp(52px,10vw,156px);line-height:.92;font-weight:600;letter-spacing:-.05em}
@@ -259,14 +267,14 @@ details.src[open] summary svg{transform:rotate(180deg)}
 /* intro: logo first, then the masthead */
 .intro{position:absolute;inset:0;z-index:2;background:#110b0b;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
 .ilogo{flex:none}
-.ilogo{width:min(57.6vw,75svh);height:auto;display:block;transform-origin:50% 42%;margin-top:-16svh;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+.ilogo{width:min(57.6vw,calc(var(--vh,1svh)*75));height:auto;display:block;transform-origin:50% 42%;margin-top:calc(var(--vh,1svh)*-16);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
 .hero .in{z-index:3}
 .hero h1{transform-origin:0 0;will-change:transform}
-.down{position:absolute;z-index:4;left:50%;bottom:clamp(18px,4svh,40px);width:52px;height:52px;margin-left:-26px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;animation:hop 1.6s cubic-bezier(.3,0,.3,1) infinite}
+.down{position:absolute;z-index:4;left:50%;bottom:clamp(18px,calc(var(--vh,1svh)*4),40px);width:52px;height:52px;margin-left:-26px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;animation:hop 1.6s cubic-bezier(.3,0,.3,1) infinite}
 .down svg{width:30px;height:30px}
 .down:hover{color:var(--mag)}
 @keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(12px)}55%{transform:translateY(-3px)}}
-.introSpace{height:85svh;position:relative;z-index:0;pointer-events:none}
+.introSpace{height:calc(var(--vh,1svh)*85);position:relative;z-index:0;pointer-events:none}
 @media (max-aspect-ratio:1/1){.ilogo{width:83vw}}
 .tw .ch{opacity:0;transition:opacity .08s}.tw .ch.on{opacity:1}
 .tw .cur{display:inline-block;width:.06em;height:.8em;margin-left:.03em;vertical-align:-.04em;background:var(--mag);opacity:0}
@@ -297,7 +305,10 @@ body>section.band:not(.night){background:var(--paper)}
 .chip i::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#d6005c,#ff6eb4,#f04646,#ffd0dd,#d6005c);animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .chip.on{transform:none}
-.coming.pin>.band{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:40px}
+html.tall .chip,html.tall .totop{bottom:auto;top:calc(var(--vh)*100 - 64px)}
+html.tall .chip:not(.on){opacity:0;pointer-events:none}
+@media(max-width:760px){.chip{gap:8px;padding:8px 14px 8px 8px;font-size:13px}.chip i{width:20px;height:20px}}
+.coming.pin>.band{position:sticky;top:0;min-height:calc(var(--vh,1svh)*100);display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:40px}
 .coming.pin>.band>.wrap{width:100%}
 .coming.pin .rail{scroll-snap-type:none;overflow:hidden}
 .coming.pin .railnav{display:none}
@@ -321,6 +332,13 @@ body>section.band:not(.night){background:var(--paper)}
 .tcap{font-size:15px;color:rgba(244,242,239,.75);margin-top:6px}
 .tpin{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#140c0c;font-weight:700;font-size:14px;padding:5px 10px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .3s}
 </style>
+<script>
+/* The page can be embedded in a frame taller than the phone screen (Wix mobile).
+   Then the frame's height is not the screen's: size full-screen sections to the device screen instead. */
+window.VH = () => { const sh = screen.height || innerHeight; return innerHeight > sh * 1.05 ? Math.round(sh * .86) : innerHeight; };
+(() => { const set = () => { const v = VH(); document.documentElement.style.setProperty('--vh', v / 100 + 'px'); document.documentElement.classList.toggle('tall', v < innerHeight); };
+  set(); addEventListener('resize', set); })();
+</script>
 </head>
 <body>
 
@@ -893,7 +911,7 @@ document.querySelectorAll('#grid6 .ico svg>*').forEach((el, i, all) => { el.setA
     if (!on) { coming.style.height = ''; pinExtra = 0; return; }
     coming.style.height = '';
     pinExtra = Math.max(0, rail.scrollWidth - rail.clientWidth);
-    coming.style.height = (Math.max(innerHeight, coming.querySelector('.band').offsetHeight) + pinExtra) + 'px';
+    coming.style.height = (Math.max(VH(), coming.querySelector('.band').offsetHeight) + pinExtra) + 'px';
   };
   // intro: big breathing logo + title centred; scrolling morphs it into the masthead
   const introSpace = $('masthead'), intro = $('intro'), ilogo = $('ilogo'), down = $('down'), h1 = heroIn.querySelector('h1');
@@ -906,7 +924,7 @@ document.querySelectorAll('#grid6 .ico svg>*').forEach((el, i, all) => { el.setA
     const t1 = h1.style.transform, t2 = heroIn.style.transform; h1.style.transform = 'none'; heroIn.style.transform = 'none';
     const rg = document.createRange(); rg.selectNodeContents(h1.firstChild); const tr = rg.getBoundingClientRect(), hr = h1.getBoundingClientRect();
     h1.style.transform = t1; heroIn.style.transform = t2;
-    const W = innerWidth, H = innerHeight, fs = parseFloat(getComputedStyle(h1).fontSize);
+    const W = innerWidth, H = VH(), fs = parseFloat(getComputedStyle(h1).fontSize);
     const s0 = Math.min(Math.max(44, Math.min(W * .085, 112)) / fs, (W * .6) / tr.width);
     // place the text's centre under the logo
     const cx = W / 2, cy = H * (W < 700 ? .6 : .72);
@@ -922,7 +940,7 @@ document.querySelectorAll('#grid6 .ico svg>*').forEach((el, i, all) => { el.setA
     typed.forEach((c, i) => c.classList.toggle('on', i < n));
     const last = typed[n - 1]; if (n > 0 && n < typed.length) { last.after(cur); tw.classList.add('typing'); } else { tw.classList.remove('typing'); cur.remove(); }
     intro.style.opacity = 1 - e; intro.style.visibility = e > .999 ? 'hidden' : '';
-    ilogo.style.transform = `translateY(${-e * 12}svh) scale(${1 - e * .35})`; ilogo.style.opacity = Math.max(0, 1 - e * 1.7);
+    ilogo.style.transform = `translateY(${-e * .12 * VH()}px) scale(${1 - e * .35})`; ilogo.style.opacity = Math.max(0, 1 - e * 1.7);
     down.style.opacity = Math.max(0, 1 - e * 4); down.style.pointerEvents = e > .2 ? 'none' : '';
     if (e > .999) { if (!ilogo.paused) ilogo.pause(); } else if (ilogo.paused) ilogo.play().catch(() => {});
   };
@@ -937,9 +955,9 @@ document.querySelectorAll('#grid6 .ico svg>*').forEach((el, i, all) => { el.setA
     miss.classList.remove('pin'); miss.style.height = ''; miss.firstElementChild.style.top = '';
     if (RM || innerWidth < 900) { missStep = 0; return; }
     const w = miss.firstElementChild, cs = getComputedStyle(miss), h = miss.offsetHeight;
-    missStep = innerHeight * .32;
+    missStep = VH() * .32;
     miss.classList.add('pin'); miss.style.height = (h + missStep * nine.length) + 'px';
-    w.style.top = Math.min(parseFloat(cs.paddingTop), innerHeight - w.offsetHeight - 16) + 'px';   // short screens: let the heading slide up so all nine stay in view
+    w.style.top = Math.min(parseFloat(cs.paddingTop), VH() - w.offsetHeight - 16) + 'px';   // short screens: let the heading slide up so all nine stay in view
   };
   const missFx = vh => {
     const r = miss.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
@@ -958,8 +976,8 @@ document.querySelectorAll('#grid6 .ico svg>*').forEach((el, i, all) => { el.setA
     if (RM || innerWidth < 900) { shRun = 0; return; }
     shS.classList.add('pin');
     const w = shS.firstElementChild, cs = getComputedStyle(shS), h = shS.offsetHeight;
-    shRun = innerHeight * 3.2; shS.style.height = (h + shRun) + 'px';
-    w.style.top = Math.min(parseFloat(cs.paddingTop), innerHeight - w.offsetHeight - 16) + 'px';   // short screens: let the heading slide up so all nine stay in view
+    shRun = VH() * 3.2; shS.style.height = (h + shRun) + 'px';
+    w.style.top = Math.min(parseFloat(cs.paddingTop), VH() - w.offsetHeight - 16) + 'px';   // short screens: let the heading slide up so all nine stay in view
   };
   const rowFx = (r, u) => {
     const c = x => Math.min(1, Math.max(0, x));
@@ -984,7 +1002,7 @@ document.querySelectorAll('#grid6 .ico svg>*').forEach((el, i, all) => { el.setA
   let ticking = false;
   const frame = () => {
     ticking = false;
-    const vh = innerHeight, y = scrollY;
+    const vh = VH(), y = scrollY;
     // progress bar
     prog.style.transform = `scaleX(${Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - vh))})`;
     // hero: text lifts and fades, portrait slowly zooms as the page slides over it
@@ -1064,7 +1082,7 @@ document.querySelectorAll('#grid6 .ico svg>*').forEach((el, i, all) => { el.setA
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) go(); }, {threshold: .05}).observe(c);
   // scroll-driven: loads as Truly random, flips to Chatbots once the chart is well into view, and back when scrolling up
   let zone = 0;
-  const onScroll = () => { const r = c.getBoundingClientRect(), z = (r.top + r.height / 2) < innerHeight * .55 ? 1 : 0;
+  const onScroll = () => { const r = c.getBoundingClientRect(), z = (r.top + r.height / 2) < VH() * .55 ? 1 : 0;
     if (z !== zone) { zone = z; set(z); } };
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
   addEventListener('resize', () => { resize(); go(); }); resize();
